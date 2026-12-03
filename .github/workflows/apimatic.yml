@@ -16,7 +16,7 @@ jobs:
       APIMATIC_API_KEY: ${{ secrets.APIMATIC_API_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: { node-version: 24 }
       - name: Spec is in sync with docs/openapi.mjs
         run: node scripts/apimatic-spec.mjs && git diff --exit-code apimatic/src/spec/openapi.json
